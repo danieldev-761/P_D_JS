@@ -1,21 +1,21 @@
 {
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "email": "admin@test.com",
       "password": "A123456",
       "role": "admin",
       "name": "Administrador"
     },
     {
-      "id": 2,
+      "id": "2",
       "email": "user@test.com",
       "password": "A123456",
       "role": "user",
       "name": "Usuario"
     },
     {
-      "id": 3,
+      "id": "3",
       "email": "user2@test.com",
       "password": "A123456",
       "role": "user",
@@ -24,8 +24,8 @@
   ],
   "reservations": [
     {
-      "id": 1,
-      "userId": 2,
+      "id": "1",
+      "userId": "2",
       "workspace": "Sala A",
       "date": "2026-01-15",
       "startHour": "08:00",
@@ -34,14 +34,35 @@
       "status": "pending"
     },
     {
-      "id": 2,
-      "userId": 3,
+      "id": "2",
+      "userId": "3",
       "workspace": "Sala B",
       "date": "2026-01-15",
       "startHour": "10:00",
       "endHour": "11:00",
       "reason": "Daily Meeting",
       "status": "approved"
+    },
+    {
+      "userId": "1",
+      "workspace": "Sala C",
+      "date": "2026-06-05",
+      "startHour": "01:02",
+      "endHour": "13:02",
+      "reason": "Daily Meeting",
+      "status": "pending",
+      "id": "n8Puq5Vj1sU"
+    },
+    {
+      "userId": "3",
+      "workspace": "Sala C",
+      "date": "2026-03-01",
+      "startHour": "12:04",
+      "endHour": "12:20",
+      "reason": "Sprint Planning",
+      "status": "pending",
+      "id": "cVvzVePapO0"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

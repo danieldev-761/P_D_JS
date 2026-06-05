@@ -2,12 +2,12 @@ import Sidebar from "@/components/Sidebar";
 import { getSession } from "@/utils";
 import { homeController } from "@/controllers/home.controller";
 
-export default function homeView() {
+export function homeView() {
   const user = getSession();
 
   setTimeout(() => {
     homeController();
-  });
+  }, 50);
 
   return `
     <div class="flex">
@@ -42,10 +42,10 @@ export default function homeView() {
                   Puedes visualizar todas las reservas.
                 </p>
 
-                <button id="gestionarReserva"
-                  class="mt-3 bg-blue-600 text-white px-4 py-2 rounded cursor-pointer"
+                <button id="crearReserva"
+                  class="mt-3 bg-green-600 text-white px-4 py-2 rounded cursor-pointer"
                 >
-                  Gestionar Reservas
+                  Nueva Reserva
                 </button>
 
               </section>
