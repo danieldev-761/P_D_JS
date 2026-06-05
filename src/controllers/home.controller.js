@@ -25,6 +25,16 @@ document.addEventListener("click", async (event) => {
     reservaSeleccionada = todasLasReservas.find((res) => String(res.id) === String(idReserva));
     if (reservaSeleccionada) {
       mostrarModal(true);
+
+    if (!esAdmin && datosReserva["status"] === "approved") {
+
+        
+      botonEditar.disabled = true;
+      botonEditar.classList.add("opacity-50", "cursor-not-allowed"); 
+
+      alert("Error: Reserva ya aprobada");
+    }
+
     }
   }
 
@@ -121,6 +131,9 @@ async function guardarReserva(formElement) {
   }
 
   let asignadoUserId = usuarioActual.id;
+
+
+
   if (esAdmin) {
     asignadoUserId = formData.get("userId"); 
   } else if (reservaSeleccionada) {
@@ -136,6 +149,8 @@ async function guardarReserva(formElement) {
     reason: formData.get("reason"),
     status: formData.get("status") || "pending"
   };
+  
+
 
   if (esReservaDuplicada(datosReserva)) {
     alert("Error: Ya existe una reserva activa para este espacio en el horario seleccionado.");
@@ -240,3 +255,5 @@ export const homeController = async () => {
   usuarioActual = await getSession(); 
   await cargarYRenderizarReservas(); 
 };
+
+

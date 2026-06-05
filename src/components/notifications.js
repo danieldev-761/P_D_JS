@@ -25,10 +25,10 @@ export const notifications = {
 
         container.appendChild(toast);
 
-        // Animación de entrada
+        
         setTimeout(() => toast.classList.remove('translate-x-full'), 10);
 
-        // Auto-remove
+      
         const removeToast = () => {
             toast.classList.add('opacity-0');
             setTimeout(() => toast.remove(), 300);

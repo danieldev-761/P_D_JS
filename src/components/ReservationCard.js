@@ -43,7 +43,7 @@ export default function ReservationCard(reservation) {
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-50">
         <button 
           data-id="${id}" 
-          class="btn-editar-reserva px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all cursor-pointer"
+          class="btn-editar-reserva px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all cursor-pointer disabled="false"
         >
           Editar
         </button>

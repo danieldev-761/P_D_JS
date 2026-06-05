@@ -1,292 +1,142 @@
-# Guía para el README del Proyecto
+# Workspace Reservation System SPA
 
-> **Importante:** Este documento está escrito en español como guía para los coders. El archivo `README.md` que entreguen en su proyecto debe estar redactado completamente en inglés.
-
----
-
-# Project Canvas
-
-## Nombre sugerido del proyecto
-
-**Workspace Reservation System SPA**
-
-## Descripción general
-
-Este proyecto consiste en desarrollar una Single Page Application (SPA) utilizando JavaScript, Vite, TailwindCSS y JSON Server.
-
-La aplicación simula un sistema de reservas de espacios de trabajo donde los usuarios pueden autenticarse, navegar por rutas protegidas y gestionar información consumida desde una API simulada.
-
-El objetivo principal es evaluar conocimientos relacionados con:
-
-- Arquitectura SPA
-- Autenticación
-- Manejo de roles
-- Protección de rutas
-- Persistencia de sesión
-- Consumo de APIs
-- Manipulación del DOM
-- Modularización del código
-- Buenas prácticas de desarrollo
+A modern Single Page Application (SPA) designed to manage shared corporate workspaces, schedule meetings, and optimize office resources without scheduling conflicts.
 
 ---
 
-## Contexto del problema
+##  Project Overview
 
-Una empresa dispone de diferentes espacios de trabajo compartidos:
+This application simulates a real-world workspace reservation system where users can authenticate, navigate through protected routes, and manage booking data consumed from a simulated REST API.
 
-- Salas de reuniones
-- Oficinas privadas
-- Espacios de coworking
-- Auditorios
-
-Para evitar conflictos de horarios y mejorar la organización interna, se requiere una plataforma que permita administrar reservas de dichos espacios.
-
-La aplicación debe contemplar dos roles:
-
-### Administrador (admin)
-
-Puede:
-
-- Ver todas las reservas
-- Crear reservas
-- Editar reservas
-- Eliminar reservas
-- Aprobar o rechazar reservas
-- Gestionar espacios de trabajo
-- Acceder a módulos administrativos
-
-### Usuario (user)
-
-Puede:
-
-- Consultar espacios disponibles
-- Crear reservas
-- Ver únicamente sus reservas
-- Modificar reservas pendientes
-- Cancelar sus propias reservas
+### Key Learning Objectives
+* **SPA Architecture:** Building dynamic interfaces without page reloads.
+* **Authentication & Session Persistence:** Managing secure user states via LocalStorage.
+* **Role-Based Access Control (RBAC):** Restricting features based on user permissions.
+* **API Consumption:** Simulating live database operations with a mock REST server.
+* **Modular Codebase:** Structuring scalable, organized JavaScript files.
 
 ---
 
-## Tecnologías utilizadas
+##  Problem Context & Roles
 
-- JavaScript ES6+
-- Vite
-- TailwindCSS
-- JSON Server
-- Concurrently
-- HTML5
-- CSS3
+A company provides multiple shared environments such as **Meeting Rooms**, **Private Offices**, **Coworking Spaces**, and **Auditoriums**. To prevent schedule overlapping and improve organizational efficiency, this platform divides users into two distinct roles:
+
+###  Administrator (`admin`)
+* View and manage all reservations across the company.
+* Create, edit, and delete any workspace reservation.
+* Approve or reject pending reservation requests.
+* Manage corporate workspaces (add, update, or remove rooms).
+* Access administrative dashboards and metrics.
+
+###  Standard User (`user`)
+* Browse available workspaces and schedules.
+* Create new reservations.
+* View and track their personal reservations only.
+* Modify their own pending reservations.
+* Cancel their own active reservations.
 
 ---
 
-## Estructura base entregada
+##  Tech Stack
+
+* **Core:** JavaScript (ES6+), HTML5, CSS3
+* **Bundler & Build Tool:** Vite
+* **Styling Framework:** TailwindCSS
+* **Mock Backend:** JSON Server
+* **Process Manager:** Concurrently
+
+---
+
+##  Project Structure
 
 ```txt
 src
 ├── assets
 ├── components
-│   └── Sidebar.js
+│   └── Sidebar.js            # Shared navigation sidebar component
 ├── controllers
-│   └── login.controller.js
+│   └── login.controller.js   # Login business logic and event handlers
 ├── router
-│   └── router.js
+│   └── router.js             # Client-side router and route guards
 ├── views
-│   ├── loginView.js
-│   ├── homeView.js
-│   └── notFound.js
-├── utils.js
-├── main.js
-└── style.css
+│   ├── loginView.js          # Authentication interface
+    ├── usersView.js          # Users List interface
+│   ├── homeView.js           # Main landing dashboard
+│   └── notFound.js           # 404 Error page
+├── utils.js                  # LocalStorage helpers and session state management
+├── main.js                   # Application entry point
+└── style.css                 # Global styles and Tailwind directives
 ```
+
+### Architectural Breakdown
+
+* **Components:** Reusable UI elements. The `Sidebar.js` centralizes app navigation and dynamically updates depending on the user role.
+* **Controllers:** Handles application logic, captures DOM events, validates forms, and interacts with the API layer.
+* **Views:** Functional templates that return raw HTML strings injected dynamically into the main layout wrapper.
+* **Router:** Intercepts navigation, updates URL states, evaluates route security guards, and renders the appropriate view or 404 screen.
+* **Utils:** Core helper functions dedicated to saving, retrieving, and clearing session tokens.
 
 ---
 
-## Explicación de la arquitectura
+## ⚡ Getting Started
 
-### Components
+### 1. Prerequisites
+Ensure you have [Node.js](https://nodejs.org) installed on your machine.
 
-Contiene componentes reutilizables de interfaz.
-
-Ejemplo:
-
-```txt
-components/
-└── Sidebar.js
-```
-
-El Sidebar puede reutilizarse en distintas vistas y centraliza la navegación principal del sistema.
-
-### Controllers
-
-Contienen la lógica de negocio y los eventos de la aplicación.
-
-Ejemplo:
-
-```txt
-controllers/
-└── login.controller.js
-```
-
-Responsabilidades:
-
-- Capturar eventos del formulario
-- Validar credenciales
-- Consumir la API
-- Gestionar el inicio de sesión
-- Redireccionar usuarios
-
-### Views
-
-Representan las pantallas de la aplicación.
-
-Actualmente:
-
-- Login
-- Home
-- Not Found (404)
-
-Cada vista retorna una plantilla HTML que es renderizada dinámicamente dentro del contenedor principal.
-
-### Router
-
-Administra la navegación interna de la SPA.
-
-Responsabilidades:
-
-- Renderizar vistas
-- Gestionar rutas
-- Proteger vistas privadas
-- Redireccionar usuarios
-- Mostrar páginas 404
-
-### Utils
-
-Contiene funciones auxiliares reutilizables.
-
-Actualmente:
-
-- Guardar sesión
-- Obtener sesión
-- Eliminar sesión
-- Validar autenticación
-
----
-
-## API simulada
-
-La aplicación utiliza JSON Server para simular una API REST.
-
-Ejemplo de usuario administrador:
-
-```json
-{
-  "id": 1,
-  "email": "admin@test.com",
-  "password": "123456",
-  "role": "admin"
-}
-```
-
-Ejemplo de usuario estándar:
-
-```json
-{
-  "id": 2,
-  "email": "user@test.com",
-  "password": "123456",
-  "role": "user"
-}
-```
-
----
-
-## Configuración del entorno
-
-Instalar dependencias:
-
+### 2. Installation
+Clone the repository and install the development dependencies:
 ```bash
 npm install
 ```
 
-Ejecutar proyecto:
-
+### 3. Running the Application
+Launch both the Vite development server and the JSON Server database simultaneously using:
 ```bash
 npm run dev
 ```
 
-Este comando levanta simultáneamente:
-
-- Vite
-- JSON Server
-
-gracias al uso de Concurrently.
-
 ---
 
-## Scripts sugeridos
+##  Configuration & Scripts
+
+The project uses `concurrently` to orchestrate both front-end and back-end processes under a single terminal window.
 
 ```json
-{
-  "scripts": {
-    "client": "vite",
-    "server": "json-server --watch db.json --port 3000",
-    "dev": "concurrently \"npm run client\" \"npm run server\""
-  }
+"scripts": {
+  "client": "vite",
+  "server": "json-server --watch db.json --port 3000",
+  "dev": "concurrently \"npm run client\" \"npm run server\""
 }
 ```
 
----
+### Test Credentials
+You can use the following mock accounts pre-configured in `db.json` to test role features:
 
-## Credenciales de prueba
 
-Administrador:
-
-```txt
-admin@test.com
-123456
-```
-
-Usuario:
-
-```txt
-user@test.com
-123456
-```
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@test.com` | `123456` |
+| **User** | `user@test.com` | `123456` |
 
 ---
 
-## Funcionalidades base incluidas
+##  Development Status
 
-- Login funcional
-- Consumo de API mediante JSON Server
-- Persistencia de sesión con LocalStorage
-- Logout
-- Router SPA
-- Protección básica de rutas
-- Sidebar reutilizable
-- Página 404 personalizada
-- Configuración de TailwindCSS
-- Configuración de Vite
+### Included Core Features
+* Fully functional login interface.
+* REST API integration via JSON Server.
+* Session persistence using LocalStorage.
+* Global logout state management.
+* Client-side SPA Router.
+* Basic Route Guards (protecting private pages from unauthenticated guests).
+* Pre-configured TailwindCSS layout.
 
----
-
-## Módulos pendientes para desarrollar
-
-Los coders deberán implementar:
-
-- CRUD de reservas
-- CRUD de espacios
-- Gestión de roles
-- Guards avanzados
-- Validaciones de permisos
-- Dashboard administrativo
-- Estadísticas
-- Filtros y búsquedas
-- Notificaciones
-- Reglas de negocio
-
----
-
-## Nota para los coders
-
-Aunque esta guía está escrita en español para facilitar la comprensión del proyecto, el archivo README.md entregado como evidencia debe estar redactado completamente en inglés.
+### 🚧 Pending Implementation (Your Tasks)
+Developers must build upon this foundation to deliver the following modules:
+* Full CRUD capabilities for **Reservations**.
+* Full CRUD capabilities for **Workspaces**.
+* Advanced Route Guards and role validation triggers.
+* Administrative Dashboard with data filters and search bars.
+* Visual booking statistics and calendars.
+* Real-time notifications or toast alerts for status updates.
+* Strict corporate business rule validations (e.g., preventing double-booking).
