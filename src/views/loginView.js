@@ -6,7 +6,7 @@ export default function loginView() {
   });
 
   return `
-    <div class="min-h-screen flex justify-center items-center bg-slate-100">
+    <div class="max-w-md mx-auto mt-20 bg-white shadow-xl rounded-xl p-6">
 
       <div class="bg-white p-8 rounded-lg shadow w-96">
 
@@ -31,7 +31,7 @@ export default function loginView() {
           >
 
           <button
-            class="bg-blue-600 text-white w-full py-2 rounded"
+            class="bg-blue-600 text-white w-full py-2 rounded cursor-pointer"
           >
             Ingresar
           </button>

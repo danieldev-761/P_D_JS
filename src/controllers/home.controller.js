@@ -1,6 +1,7 @@
 import ReservationCard from "@components/ReservationCard";
 import { getReservations } from "@services/reservation.service";
 import { getSession } from "@/utils";
+import {showModal} from "@/components/ReservationModal"
 
 export const homeController = async () => {
   const container = document.querySelector("#reservationsContainer");
@@ -25,4 +26,16 @@ export const homeController = async () => {
         </p>
       </div>
     `;
+
+    document.addEventListener('click', (event) => {
+    if (event.target && event.target.id === 'crearReserva') {
+        showModal();
+        console.log('¡Botón clickeado!');
+    }
+    });
+
+
 };
+
+
+

@@ -42,8 +42,8 @@ export default function homeView() {
                   Puedes visualizar todas las reservas.
                 </p>
 
-                <button
-                  class="mt-3 bg-blue-600 text-white px-4 py-2 rounded"
+                <button id="gestionarReserva"
+                  class="mt-3 bg-blue-600 text-white px-4 py-2 rounded cursor-pointer"
                 >
                   Gestionar Reservas
                 </button>
@@ -62,8 +62,8 @@ export default function homeView() {
                   Puedes visualizar únicamente tus reservas.
                 </p>
 
-                <button
-                  class="mt-3 bg-green-600 text-white px-4 py-2 rounded"
+                <button id="crearReserva"
+                  class="mt-3 bg-green-600 text-white px-4 py-2 rounded cursor-pointer"
                 >
                   Nueva Reserva
                 </button>
