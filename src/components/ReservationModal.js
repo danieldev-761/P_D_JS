@@ -2,14 +2,14 @@
 
 import { notifications } from '@components/notifications.js';
 
-// Recarga la vista actual llamando al router
+
 async function reloadView() {
     import('@/router/router.js').then(m => m.router());
 }
 
-export function showModal(product = null) {
+export function showModal(reservation = null) {
     const user = JSON.parse(localStorage.getItem('user'));
-    const isEdit = !!product;
+    const isEdit = !!reservation;
     const isAdmin = user.role === 'admin';
 
     const modalHtml = `
@@ -20,7 +20,7 @@ export function showModal(product = null) {
                     <p class="text-gray-500 font-medium">Completa la información del espacio.</p>
                 </div>
                 
-                <form id="product-form" class="grid grid-cols-2 gap-4">
+                <form id="reservation-form" class="grid grid-cols-2 gap-4">
                     <!-- Espacio / Sala -->
                     <div class="col-span-2">
                         <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest ml-2">Espacio de Trabajo</label>
@@ -66,16 +66,16 @@ export function showModal(product = null) {
 
     document.getElementById('cancel-modal').onclick = () => document.getElementById('modal-backdrop').remove();
 
-    document.getElementById('product-form').onsubmit = async (e) => {
+    document.getElementById('reservation-form').onsubmit = async (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
         const newData = Object.fromEntries(fd.entries());
         
-        const final = isEdit ? { ...product, ...newData } : newData;
+        const final = isEdit ? { ...reservation, ...newData } : newData;
         final.price = parseFloat(final.price);
         final.stock = parseInt(final.stock);
 
-        if (isEdit) await updateReservation(product.id, final);
+        if (isEdit) await updateReservation(reservation.id, final);
         else await createReservation(final);
 
         document.getElementById('modal-backdrop').remove();

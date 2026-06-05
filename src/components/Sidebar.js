@@ -20,8 +20,12 @@ export default function Sidebar() {
 
       <nav class="flex flex-col gap-4">
 
-        <a href="/home" class="px-3 py-1 bg-gray-500 rounded-xl" data-link>
+        <a href="/home" class="px-3 py-1 bg-gray-500 rounded-xl" >
           Home
+        </a>
+
+        <a href="/users" class=" px-3 py-1 bg-gray-500 rounded-xl" >
+          Users
         </a>
 
         <button

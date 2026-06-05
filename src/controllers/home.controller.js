@@ -47,7 +47,7 @@ document.addEventListener("click", async (event) => {
 });
 
 document.addEventListener("submit", async (event) => {
-  if (event.target && event.target.id === "product-form") {
+  if (event.target && event.target.id === "reservation-form") {
     event.preventDefault();
     await guardarReserva(event.target);
   }
@@ -186,7 +186,7 @@ function mostrarModal(isEdit = false) {
                 <h2 class="text-3xl font-black text-gray-900 dark:text-white">${isEdit ? "Editar" : "Nueva"} Reserva</h2>
                 <p class="text-gray-500 font-medium">Completa la información del espacio.</p>
             </div>
-            <form id="product-form" class="grid grid-cols-2 gap-4">
+            <form id="reservation-form" class="grid grid-cols-2 gap-4">
                 
                 ${selectUsuarioHTML}
 

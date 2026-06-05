@@ -24,14 +24,14 @@
   ],
   "reservations": [
     {
-      "id": "1",
       "userId": "2",
       "workspace": "Sala A",
       "date": "2026-01-15",
       "startHour": "08:00",
       "endHour": "09:00",
       "reason": "Sprint Planning",
-      "status": "pending"
+      "status": "approved",
+      "id": "1"
     },
     {
       "id": "2",
